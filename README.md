@@ -21,4 +21,4 @@ Le build génère `index.html`, `allemand.html` et `anglais.html` à la racine. 
 
 Ouvrez ensuite `index.html` dans un navigateur. Les fichiers audio sont copiés à la racine lors du build ; aucune dépendance JavaScript ou CSS externe n'est requise.
 
-`ARCHITECTURE.md` contient une documentation de l'architecture du site pour le développement.
+`DOCUMENTATION.md` contient une documentation de l'architecture du site pour le développement.
