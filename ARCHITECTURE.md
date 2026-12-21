@@ -25,10 +25,6 @@
 
 ### data.js
 - **Contenu** : Liste complète des verbes allemands (avec corrections)
-- **Corrections apportées** :
-  - `sheinen` → `scheinen`
-  - `gafällt` → `gefällt`
-  - `verschwimdet` → `verschwindet`
 - **Export** : `VERBES[]`, `CONFIG`
 
 ### storage.js
@@ -107,17 +103,6 @@
 - PDF avec statistiques détaillées
 - Restauration complète du progression
 
-## 🐛 Erreurs corrigées
-
-| Avant | Après | Notes |
-|-------|-------|-------|
-| `sheinen` | `scheinen` | Typo verbe "sembler/briller" |
-| `gafällt` | `gefällt` | Typo verbe "plaire" |
-| `verschwimdet` | `verschwindet` | Typo verbe "disparaître" |
-| Présent dans le HTML | CSS séparé | Meilleure maintenabilité |
-| Verbes en ligne | data.js | Code plus lisible |
-| Scripts en ligne | Modules séparés | Meilleure organisation |
-
 ## 📊 Structure des données
 
 ### Stats par verbe
@@ -142,30 +127,18 @@ streak = {
 }
 ```
 
-## 🚀 Utilisation
-
-1. **Démarrer le quiz** : Click "Révision ciblée"
-2. **Créer une liste** : "Listes personnalisées" → Créer
-3. **Vérifier le progrès** : "Statistiques" → Voir les groupes
-4. **Exporter** : "Statistiques" → "Exporter mes progrès"
-
 ## 🔮 Améliorations futures
 
 - [ ] Support de l'anglais
-- [ ] Dark mode par défaut
+- [x] Mode sombre
 - [ ] Web app (PWA)
 - [ ] Synchronisation cloud
-- [ ] Mode offline amélioré
 - [ ] Graphiques de progression
 
-## 📝 Notes
+## 📝 Informations supplémentaires
 
 - Tous les fichiers utilisent `const` et `let` (ES6+)
-- Code organisé par responsabilité (séparation des préoccupations)
-- Pas de dépendances externes obligatoires (jsPDF est optionnel)
-- localStorage pour la persistance locale
-- Normalisation avancée (accents et casse)
-
----
-**Dernière mise à jour** : 12 Mars 2026
-**Auteur** : Système de nettoyage automatisé
+- Code organisé par en plusieurs fichiers pour chaque responsabilité
+- Pas de dépendances externes obligatoires
+- localStorage pour le stockage local des données et des progrès
+- Normalisation avancée (accents et casse, détection faute de frappe avec score de similarité)
