@@ -2,7 +2,7 @@
 
 Système interactif et gamifié pour réviser les verbes irréguliers allemands.
 
-Une version en anglais est bientôt prévue.
+Une version pour les verbes en anglais est bientôt prévue.
 
 ## Démarrage rapide
 
