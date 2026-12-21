@@ -1,6 +1,7 @@
 # 🇩🇪 Révision des Verbes Irréguliers Allemands
 
-Système interactif et gamifié pour réviser les verbes irréguliers allemands
+Système interactif et gamifié pour réviser les verbes irréguliers allemands.
+
 Une version en anglais est bientôt prévue.
 
 ## Démarrage rapide
