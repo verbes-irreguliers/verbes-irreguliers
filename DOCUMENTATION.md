@@ -34,65 +34,88 @@ Ouvrez ensuite `index.html` dans un navigateur. Les fichiers audio sont copiés 
 
 ## 🔧 Modules JavaScript
 
+### app.js
+- Initialisation de la page
+- Configuration des event listeners
+- Variable de navigation et fonctions d'affichage des différents éléments
+- **Événements** : `DOMContentLoaded` pour chargement du document
+
 ### data.js
-- **Contenu** : Liste complète des verbes allemands (avec corrections)
+- **Contenu** : Liste complète des verbes allemands (avec corrections) et quelques constantes de configurations
 - **Export** : `VERBES[]`, `CONFIG`
 
 ### storage.js
 - Gestion du `localStorage`
 - Initialisation des stats (algorithme SM2)
 - Import/export de données
-- **Fonctions clés** : `initCardStats()`, `updateSM2()`, `updateStreak()`, `getAllVerbes()`
+- **Fonctions clés** :
+  - `initCardStats()` : initialisation statistiques
+  - `updateSM2()` : algorithme SM2
+  - `updateStreak()` : mise à jour du streak
+  - `getAllVerbes()`
 
 ### utils.js
-- Normalization (accents, casse)
+- Normalization (accents, casse) et distance de Levenshtein pour tolérer les fautes de frappe
 - Comparaison de réponses
 - Gestion de groupe (unlock system)
 - Utilitaires DOM
-- **Fonctions clés** : `normaliserAvancee()`, `getUnlockedGroupIndex()`, `show()`, `hide()`
+- **Fonctions clés** :
+  - `normaliserAvancee()`,
+  - `getUnlockedGroupIndex()`
+  - `show()`
+  - `hide()`
 
 ### quiz.js
 - Logique principale du quiz
 - Question types (classique, sens→inf, inf→sens)
 - Gestion des réponses (scoring, audio)
-- **Fonctions clés** : `startQuiz()`, `nextQuestion()`, `checkAnswer()`, `updateGroupUI()`
+- **Fonctions clés** :
+  - `startQuiz()`
+  - `nextQuestion()`
+  - `checkAnswer()`
+  - `updateGroupUI()`
 
 ### stats.js
 - Affichage des statistiques
-- Système d'achievements (11 succès)
-- Export PDF (avec jsPDF)
-- Filtrage des verbes
-- **Fonctions clés** : `afficherStats()`, `verifierSucces()`, `exporterPDF()`, `reviserVerbesProblemes()`
+- Système d'achievements
+- Affichage et filtrage des verbes
+- Détails pour chaque verbes lorsqu'on clique dessus
+- **Fonctions clés** :
+  - `afficherStats()`
+  - `verifierSucces()`
+  - `reviserVerbesProblemes()` : Verbes problématiques uniquement 
 
 ### verbesPerso.js
 - Création/suppression de listes personnalisées
 - Ajout/suppression de verbes
 - Autocomplétion intelligente
 - Import/export de listes
-- **Fonctions clés** : `creerListe()`, `ajouterVerbePerso()`, `suggestionsInfinitif()`
+- **Fonctions clés** :
+  - `creerListe()`
+  - `ajouterVerbePerso()`
+  - `suggestionsInfinitif()`
 
 ### notifications.js
 - Notifications du navigateur
 - Vérification des révisions dues
-- **Fonctions clés** : `activerNotifications()`, `verifierRevisions()`, `initNotifications()`
+- **Fonctions clés** :
+  - `activerNotifications()`
+  - `verifierRevisions()`
+  - `initNotifications()`
 
 ### theme.js
-- Toggle thème sombre/clair
+- Choix du thème
 - Persistance du choix
-- **Fonctions clés** : `toggleTheme()`, `initTheme()`
-
-### app.js
-- Point d'entrée principal
-- Initialisation de tous les modules
-- Configuration des event listeners
-- **Événements** : `DOMContentLoaded`
+- **Fonctions clés** :
+  - `toggleTheme()`
+  - `initTheme()`
 
 ## 🎮 Fonctionnalités
 
 ### 1. Système de progression par groupes
 - Les verbes sont organisés par groupes de 10
 - Déverrouillage progressif (maîtrise requise)
-- Barre de progression interactive
+- Visualisation de notre progression dans Statistiques
 
 ### 2. Algorithme SM2 (Spaced Repetition)
 - Calcul intelligent du prochain rappel
@@ -111,7 +134,6 @@ Ouvrez ensuite `index.html` dans un navigateur. Les fichiers audio sont copiés 
 
 ### 5. Export/Import de progrès
 - Export en JSON
-- PDF avec statistiques détaillées
 - Restauration complète du progression
 
 ## 📊 Structure des données
