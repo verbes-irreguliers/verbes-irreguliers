@@ -110,6 +110,12 @@ Ouvrez ensuite `index.html` dans un navigateur. Les fichiers audio sont copiés 
   - `toggleTheme()`
   - `initTheme()`
 
+### pomodoro.js
+- Timer pomodoro
+
+### minigames.js
+- Mini-jeux qui se débloquent quand on débloque un groupe de verbes
+
 ## 🎮 Fonctionnalités
 
 ### 1. Système de progression par groupes
