@@ -7,6 +7,7 @@ Une version pour les verbes en anglais est bientôt prévue.
 ## Démarrage rapide
 
 **Utiliser la version en ligne : [verbes-irreguliers.github.io/verbes-irreguliers/](URL "https://verbes-irreguliers.github.io/verbes-irreguliers/")**
+
 **Utiliser le site hors ligne : Téléchargez le dépôt puis ouvrez `index.html` dans un navigateur. Tout fonctionne hors ligne, aucune dépendance JavaScript ou CSS externe n'est requise.**
 
 **Générer le site :**
