@@ -2,7 +2,7 @@
  * minigames.js - Mini-jeux débloqués par groupe
  */
 
-// ============ MINI-GAMES DEFINITIONS ============
+// ============ DÉFINITIONS DES MINI-JEUX ============
 const MINI_GAMES = [
   {
     id: "pendu",
@@ -62,8 +62,7 @@ const MINI_GAMES = [
   }
 ];
 
-// ============ GAME STATE ============
-// ============ GET UNLOCKED GAMES ============
+// ============ ÉTAT DU JEU ============
 function getJeuxDébloques() {
   const groupes = groupesDebloques();
   const groupesDebloquesCount = groupes.filter(g => g.debloque).length;
@@ -71,7 +70,6 @@ function getJeuxDébloques() {
   return MINI_GAMES.filter(game => game.groupeMin <= groupesDebloquesCount);
 }
 
-// ============ GET VERBS FOR GROUP ============
 function getVerbesGroupe(numeroGroupe) {
   const TAILLE_GROUPE = 5;
   const debut = (numeroGroupe - 1) * TAILLE_GROUPE;
@@ -79,7 +77,6 @@ function getVerbesGroupe(numeroGroupe) {
   return VERBES.slice(debut, fin);
 }
 
-// ============ DISPLAY MINI-GAMES PANEL ============
 function afficherMiniJeux() {
   hide("menu");
   hide("quiz");
@@ -130,7 +127,7 @@ function fermerMiniJeux() {
   updateMenuState();
 }
 
-// ============ GAME LAUNCHER ============
+// ============ LANCEUR DE JEUX ============
 function demarrerJeu(jeuId) {
   switch(jeuId) {
     case "pendu":
@@ -160,7 +157,9 @@ function demarrerJeu(jeuId) {
   }
 }
 
-// ============ PENDU GAME ============
+// ========== MINI-JEUX ============
+
+// ============ JEU DU PENDU ============
 let penduState = {
   verbes: [],
   verbeCourant: null,
@@ -253,7 +252,7 @@ function essayerLettrePendu(lettre) {
   afficherPendu();
 }
 
-// ============ VRAI OU FAUX GAME ============
+// ============ JEU VRAI OU FAUX ============
 let vraiFauxState = {
   verbes: [],
   verbeCourant: null,
@@ -279,6 +278,7 @@ function afficherVraiFaux() {
   show("vraiFauxPanel");
   updateMenuState();
   
+  // si on a atteint la fin des verbes ou 10 questions, afficher le résultat
   if (vraiFauxState.index >= vraiFauxState.verbes.length || vraiFauxState.total >= 10) {
     afficherResultatVraiFaux();
     return;
@@ -289,7 +289,7 @@ function afficherVraiFaux() {
   const typeConjugaison = ["pres", "pret", "parf"][Math.floor(Math.random() * 3)];
   const titleMap = { "pres": "Présent", "pret": "Prétérit", "parf": "Parfait" };
   
-  // Generate correct and incorrect answers
+  // Générer les réponses correctes et incorrectes
   const bonneReponse = verbe[typeConjugaison];
   let mauvaiseReponse = verbe[typeConjugaison];
   
@@ -318,7 +318,7 @@ function afficherVraiFaux() {
     <button onclick="afficherMiniJeux()">⬅️ Retour</button>
   `;
   
-  // Store the correct answer for verification
+  // Conserver la bonne réponse pour la vérification
   vraiFauxState.reponseCorrecte = estCorrect;
   
   const container = document.getElementById("vraiFauxContent");
@@ -345,7 +345,7 @@ function afficherResultatVraiFaux() {
   }
 }
 
-// ============ MEMORY GAME ============
+// ============ JEU DE MÉMOIRE ============
 let memoireState = {
   cartes: [],
   cartesRetournees: [],
@@ -449,7 +449,7 @@ function retournerCarteMémoire(carteId) {
   afficherMemoire();
 }
 
-// ============ TRADUCTION GAME ============
+// ============ JEU DE TRADUCTION ============
 let traductionState = {
   verbes: [],
   index: 0,
@@ -481,7 +481,7 @@ function afficherTraduction() {
   traductionState.total++;
   const verbe = traductionState.verbes[traductionState.index];
   
-  // Get 4 different verbs for options
+  // Obtenir quatre verbes différents pour les options
   const options = [verbe];
   while (options.length < 4) {
     const aleatoire = traductionState.verbes[Math.floor(Math.random() * traductionState.verbes.length)];
@@ -541,7 +541,7 @@ function afficherResultatTraduction() {
   }
 }
 
-// ============ RELIER GAME ============
+// ============ JEU D'ASSOCIATION ============
 let relierState = {
   verbes: [],
   index: 0,
@@ -567,7 +567,7 @@ function demarrerRelier() {
     conjugaisonsAlea: []
   };
   
-  // Create all conjugations in random order
+  // Créer toutes les conjugaisons dans un ordre aléatoire
   let allConj = [];
   verbes.forEach((v, i) => {
     types.forEach((type, typeIdx) => {
@@ -673,7 +673,7 @@ function afficherResultatRelier() {
   }
 }
 
-// ============ SPEED CHALLENGE GAME ============
+// ============ DÉFI DE VITESSE ============
 let defiVitesseState = {
   score: 0,
   temps: 30,
@@ -791,7 +791,7 @@ function terminerDefiVitesse() {
   }
 }
 
-// ============ CUSTOM QUIZ GAME ============
+// ============ QUIZ PERSONNALISÉ ============
 function demarrerQuizPerso() {
   const groupes = groupesDebloques();
   const groupesDebloquesCount = groupes.filter(g => g.debloque).length;
@@ -807,7 +807,7 @@ function demarrerQuizPerso() {
   nextQuestion();
 }
 
-// ============ MASTERY CHALLENGE GAME ============
+// ============ DÉFI DE MAÎTRISE ============
 let maitriseState = {
   verbes: [],
   index: 0,
@@ -848,7 +848,7 @@ function afficherMaitrise() {
     <hr>
   `;
   
-  // Generate 4 options
+  // Générer quatre options
   const options = [verbe];
   while (options.length < 4) {
     const aleatoire = maitriseState.verbes[Math.floor(Math.random() * maitriseState.verbes.length)];

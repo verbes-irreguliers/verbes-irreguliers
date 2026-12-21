@@ -1,8 +1,8 @@
 /**
- * pomodoro.js - Mode Pomodoro avec timer intégré
+ * pomodoro.js - Mode Pomodoro avec minuteur intégré
  */
 
-// ============ POMODORO STATE ============
+// ============ ÉTAT DU POMODORO ============
 const pomodoro = {
   isRunning: false,
   isPaused: false,
@@ -21,7 +21,7 @@ const pomodoroSettings = {
   cyclesBeforeLongBreak: 4
 };
 
-// ============ POMODORO TIMER ============
+// ============ MINUTEUR POMODORO ============
 function startPomodoro() {
   if (pomodoro.isRunning && !pomodoro.isPaused) return;
 
@@ -36,15 +36,15 @@ function startPomodoro() {
 
     pomodoro.timeLeft--;
 
-    // Update display (both panel and widget if visible)
+    // Mettre à jour l'affichage (panneau et widget, si visibles)
     updateAllPomodoroDisplays();
 
-    // Session completed
+    // Session terminée
     if (pomodoro.timeLeft <= 0) {
       completerSessionPomodoro();
     }
 
-    // 10 seconds warning
+    // Avertissement à 10 secondes
     if (pomodoro.timeLeft === 10 && !pomodoro.soundPlayed) {
       pomodoro.soundPlayed = true;
       playSound("notif");
@@ -75,28 +75,28 @@ function stopPomodoro() {
 function completerSessionPomodoro() {
   if (pomodoro.timerId) clearInterval(pomodoro.timerId);
 
-  // Play completion sound
+  // Jouer le son de fin
   playSound("youpi");
 
   if (pomodoro.sessionType === "work") {
     pomodoro.cycleCount++;
 
-    // Determine next break type
+    // Déterminer le type de pause suivant
     if (pomodoro.cycleCount % pomodoroSettings.cyclesBeforeLongBreak === 0) {
-      // Long break
+      // Pause longue
       pomodoro.sessionType = "longBreak";
       pomodoro.timeLeft = pomodoroSettings.longBreakDuration;
       pomodoro.totalTime = pomodoroSettings.longBreakDuration;
       showNotification("🏆 Excellent! Prenez une pause longue!", 3000);
     } else {
-      // Short break
+      // Pause courte
       pomodoro.sessionType = "pause";
       pomodoro.timeLeft = pomodoroSettings.shortBreakDuration;
       pomodoro.totalTime = pomodoroSettings.shortBreakDuration;
       showNotification("✅ Session de travail complétée! Pause courte.", 3000);
     }
   } else {
-    // Break finished, return to work
+    // Pause terminée, revenir au travail
     pomodoro.sessionType = "work";
     pomodoro.timeLeft = pomodoroSettings.workDuration;
     pomodoro.totalTime = pomodoroSettings.workDuration;
@@ -109,24 +109,24 @@ function completerSessionPomodoro() {
   updateAllPomodoroDisplays();
 }
 
-// ============ FORMAT TIME ============
+// ============ FORMATAGE DU TEMPS ============
 function formatTempsPomodoro(secondes) {
   const minutes = Math.floor(secondes / 60);
   const secs = secondes % 60;
   return `${String(minutes).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
 }
 
-// ============ UPDATE ALL DISPLAYS ============
+// ============ MISE À JOUR DE TOUS LES AFFICHAGES ============
 function updateAllPomodoroDisplays() {
   const pomPanel = document.getElementById("pomodoroPanel");
   const menuPanel = document.getElementById("menu");
   
-  // Update main pomodoro panel if visible
+  // Mettre à jour le panneau Pomodoro principal, si visible
   if (pomPanel && !pomPanel.classList.contains("hidden")) {
     afficherPomodoro();
   }
   
-  // Update mini widget if menu is visible and widget exists
+  // Mettre à jour le mini-widget si le menu est visible et que le widget existe
   if (menuPanel && !menuPanel.classList.contains("hidden")) {
     const miniWidget = document.getElementById("miniPomodoroWidget");
     if (miniWidget && pomodoro.isRunning) {
@@ -135,7 +135,7 @@ function updateAllPomodoroDisplays() {
   }
 }
 
-// ============ POMODORO DISPLAY ============
+// ============ AFFICHAGE POMODORO ============
 function afficherPomodoro() {
   const container = document.getElementById("pomodoroPanel");
   if (!container) return;
@@ -174,7 +174,7 @@ function afficherPomodoro() {
         </p>
       </div>
 
-      <!-- Progress bar -->
+      <!-- ============ BARRE DE PROGRESSION ============ -->
       <div class="pomodoro__progress">
         <progress max="100" value="${progressPercent}" aria-label="Progression de la session"></progress>
         <p class="pomodoro__cycles">
@@ -182,7 +182,7 @@ function afficherPomodoro() {
         </p>
       </div>
 
-      <!-- Buttons -->
+      <!-- ============ BOUTONS ============ -->
       <div class="pomodoro__actions">
         <button class="pomodoro__action" onclick="startPomodoro()">
           ${btnStartText}
@@ -192,7 +192,7 @@ function afficherPomodoro() {
         </button>
       </div>
 
-      <!-- Settings -->
+      <!-- ============ PARAMÈTRES ============ -->
       <div class="pomodoro__settings">
         <p class="pomodoro__settings-title">
           ⚙️ Paramètres
@@ -213,14 +213,14 @@ function afficherPomodoro() {
         </div>
       </div>
 
-      <!-- Info -->
+      <!-- ============ INFORMATIONS ============ -->
       <div class="pomodoro__tip">
         <p>
           💡 Astuce: Vous pouvez revenir au menu - le timer continue!
         </p>
       </div>
 
-      <!-- Back button -->
+      <!-- ============ BOUTON RETOUR ============ -->
       <button class="pomodoro__back" onclick="closePomodoro()">
         ⬅ Retour au menu
       </button>
@@ -230,7 +230,7 @@ function afficherPomodoro() {
   container.innerHTML = html;
 }
 
-// ============ UPDATE SETTINGS ============
+// ============ MISE À JOUR DES PARAMÈTRES ============
 function updatePomodoroSettings() {
   const workInput = document.getElementById("pomWorkDuration");
   const breakInput = document.getElementById("pomBreakDuration");
@@ -240,7 +240,7 @@ function updatePomodoroSettings() {
   if (breakInput) pomodoroSettings.shortBreakDuration = parseInt(breakInput.value) * 60;
   if (longBreakInput) pomodoroSettings.longBreakDuration = parseInt(longBreakInput.value) * 60;
 
-  // Reset timer if not running
+  // Réinitialiser le minuteur s'il est arrêté
   if (!pomodoro.isRunning) {
     if (pomodoro.sessionType === "work") {
       pomodoro.timeLeft = pomodoroSettings.workDuration;
@@ -251,7 +251,7 @@ function updatePomodoroSettings() {
   afficherPomodoro();
 }
 
-// ============ OPEN/CLOSE POMODORO ============
+// ============ OUVERTURE / FERMETURE DU POMODORO ============
 function openPomodoro() {
   removeMiniPomodoroWidget();
   hide("menu");
@@ -261,15 +261,15 @@ function openPomodoro() {
 }
 
 function closePomodoro() {
-  // Ne pas arrêter le timer - juste retourner au menu
-  // Le timer continue en arrière-plan
+  // Ne pas arrêter le minuteur, juste revenir au menu
+  // Le minuteur continue en arrière-plan
   hide("pomodoroPanel");
   show("menu");
   updateMenuState();
   afficherMiniWidgetPomodoro();
 }
 
-// ============ MINI WIDGET POMODORO ============
+// ============ MINI-WIDGET POMODORO ============
 function afficherMiniWidgetPomodoro() {
   const menu = document.getElementById("menu");
   if (!menu || !pomodoro.isRunning) return;
@@ -283,7 +283,7 @@ function afficherMiniWidgetPomodoro() {
     menu.appendChild(miniWidget);
   }
 
-  // Update widget content
+  // Mettre à jour le contenu du widget
   const timeDisplay = formatTempsPomodoro(pomodoro.timeLeft);
   const sessionIcon = pomodoro.sessionType === "work" ? "🔴" : (pomodoro.sessionType === "pause" ? "🟢" : "🟦");
   const statusText = pomodoro.isPaused ? "⏸ Pausé" : "▶️ En cours";

@@ -1,28 +1,33 @@
-# Simple workflow for deploying static content to GitHub Pages
+# ============ WORKFLOW ============
+# Déployer du contenu statique sur GitHub Pages
 name: Deploy static content to Pages
 
 on:
-  # Runs on pushes targeting the default branch
+  # ============ DÉCLENCHEURS ============
+  # S'exécuter lors des poussées visant la branche par défaut
   push:
     branches: ["main"]
 
-  # Allows you to run this workflow manually from the Actions tab
+  # Permettre l'exécution manuelle depuis l'onglet Actions
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+# ============ AUTORISATIONS ============
+# Définir les autorisations du GITHUB_TOKEN pour permettre le déploiement sur GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+# ============ CONCURRENCE ============
+# Autoriser un seul déploiement concurrent, en ignorant les exécutions mises en file d'attente entre l'exécution en cours et la dernière.
+# Ne pas annuler les exécutions en cours afin de permettre aux déploiements de production de se terminer.
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying
+  # ============ JOB DE DÉPLOIEMENT ============
+  # Utiliser un job de déploiement unique
   deploy:
     environment:
       name: github-pages

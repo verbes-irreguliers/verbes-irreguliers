@@ -7,10 +7,10 @@ let questionType = "classique";
 let mode = "random";
 let updateStatsMode = true; // false for targeted (revision ciblée) and custom lists
 
-// ============ QUIZ INITIALIZATION ============
+// ============ INITIALISATION DU QUIZ ============
 function startQuiz(m = "random") {
   mode = m;
-  // Don't update stats for targeted mode (revision ciblée and custom lists)
+  // Ne pas mettre à jour les statistiques en mode ciblé (révision ciblée et listes personnalisées)
   updateStatsMode = (mode !== "targeted");
   hide("menu");
   show("quiz");
@@ -33,7 +33,7 @@ function nextQuestion() {
   questionType =
     CONFIG.QUESTION_TYPES[Math.floor(Math.random() * CONFIG.QUESTION_TYPES.length)];
 
-  // Reset form
+  // Réinitialiser le formulaire
   const infEl = document.getElementById("inf");
   const sensEl = document.getElementById("sens");
   const presEl = document.getElementById("pres");
@@ -48,7 +48,7 @@ function nextQuestion() {
   if (parfEl) parfEl.value = "";
   if (extraInput) extraInput.value = "";
 
-  // Hide/show labels
+  // Masquer ou afficher les libellés
   const extraLabel = document.getElementById("extraLabel");
   const presLabel = document.getElementById("presLabel");
   const pretLabel = document.getElementById("pretLabel");
@@ -62,7 +62,7 @@ function nextQuestion() {
   if (pretLabel) pretLabel.classList.remove("hidden");
   if (parfLabel) parfLabel.classList.remove("hidden");
 
-  // Set question based on type
+  // Définir la question selon le type
   if (questionType === "classique") {
     if (infEl) infEl.textContent = currentVerb.inf;
     if (sensEl) sensEl.textContent = currentVerb.sens;
@@ -80,14 +80,14 @@ function nextQuestion() {
     if (parfLabel) parfLabel.classList.add("hidden");
   }
 
-  // Reset result display
+  // Réinitialiser l'affichage du résultat
   if (resultDiv) resultDiv.innerHTML = "";
   if (nextBtn) nextBtn.classList.add("hidden");
   if (messageEncouragement) messageEncouragement.classList.add("hidden");
 
   updateGroupUI();
 
-  // Focus management
+  // Gestion du focus
   setTimeout(() => {
     if (questionType !== "classique") {
       const input = document.getElementById("extraInput");
@@ -99,7 +99,7 @@ function nextQuestion() {
   }, 50);
 }
 
-// ============ ANSWER CHECKING ============
+// ============ VÉRIFICATION DES RÉPONSES ============
 function checkAnswer() {
   let score = 0;
   let feedback = "";
@@ -129,7 +129,7 @@ function checkAnswer() {
   else if (score === 1) quality = 2;
   else quality = 0;
 
-  // Play audio and update stats
+  // Jouer l'audio et mettre à jour les statistiques
   if (score === 3) {
     playSound("youpi");
   } else {
@@ -137,13 +137,13 @@ function checkAnswer() {
     playSound("eOh");
   }
 
-  // Only update SM2 stats if in update mode (propositions and erreurs always updated)
+  // Mettre à jour les statistiques SM2 uniquement en mode actif (les propositions et erreurs sont toujours mises à jour)
   if (updateStatsMode) {
     updateSM2(stats[currentVerb.inf], quality);
   }
   saveStats();
 
-  // Display result
+  // Afficher le résultat
   const resultDiv = document.getElementById("result");
   if (resultDiv) {
     resultDiv.innerHTML = `
@@ -172,9 +172,9 @@ function checkAnswer() {
   updateGroupUI();
 }
 
-// ============ GROUP UI UPDATE ============
+// ============ MISE À JOUR DE L'INTERFACE DES GROUPES ============
 function updateGroupUI() {
-  // Don't update group UI in targeted mode
+  // Ne pas mettre à jour l'interface des groupes en mode ciblé
   if (mode === "targeted") {
     return;
   }
@@ -204,7 +204,7 @@ function updateGroupUI() {
   if (groupPercent) groupPercent.textContent = percent;
 }
 
-// ============ KEYBOARD NAVIGATION ============
+// ============ NAVIGATION AU CLAVIER ============
 function initKeyboardNavigation() {
   const inputsQuiz = ["extraInput", "pres", "pret", "parf"];
 
@@ -237,7 +237,7 @@ function initKeyboardNavigation() {
   });
 }
 
-// ============ QUIT QUIZ ============
+// ============ QUITTER LE QUIZ ============
 function quitQuiz() {
   hide("quiz");
   show("menu");
@@ -245,5 +245,5 @@ function quitQuiz() {
   currentVerb = null;
   mode = "random";
   updateStatsMode = true;
-  verbesActifs = [...VERBES]; // Reset to all verbs
+  verbesActifs = [...VERBES]; // Réinitialiser avec tous les verbes
 }

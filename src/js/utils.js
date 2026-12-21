@@ -2,6 +2,7 @@
  * utils.js - Fonctions utilitaires et communes
  */
 
+// ============ NORMALISATION ET COMPARAISON ============
 function normaliserAvancee(texte) {
   return texte
     .trim()
@@ -20,7 +21,7 @@ function escapeHTML(value) {
   })[character]);
 }
 
-// ============ ANSWER COMPARISON ============
+// ============ COMPARAISON DES RÉPONSES ============
 function reponseCorrecte(userInput, solutions) {
   const user = normaliserAvancee(userInput);
   return solutions
@@ -93,7 +94,7 @@ function animationBonneReponse() {
   card.classList.add("success-animation");
 }
 
-// ============ AUDIO MANAGEMENT ============
+// ============ GESTION AUDIO ============
 const audioElements = {
   youpi: null,
   eOh: null,
@@ -110,7 +111,7 @@ function playSound(soundName) {
   }
 }
 
-// ============ GROUP MANAGEMENT ============
+// ============ GESTION DES GROUPES ============
 function getUnlockedGroupIndex() {
   let total = VERBES.length;
   let groups = Math.ceil(total / CONFIG.GROUP_SIZE);
@@ -164,7 +165,7 @@ function choisirVerbe() {
   );
 }
 
-// ============ GROUPS DISPLAY ============
+// ============ AFFICHAGE DES GROUPES ============
 function groupesDebloques() {
   let groupes = [];
   const TAILLE_GROUPE = 5;
@@ -185,7 +186,7 @@ function groupesDebloques() {
   return groupes;
 }
 
-// ============ DOM UTILITIES ============
+// ============ OUTILS DOM ============
 function show(elementId) {
   const el = document.getElementById(elementId);
   if (el) el.classList.remove("hidden");
@@ -224,7 +225,7 @@ function insertSpecialChar(character, event) {
   target.focus();
 }
 
-// ============ NOTIFICATION UTILITIES ============
+// ============ OUTILS DE NOTIFICATION ============
 function showAlertNotification(title, message, duration = 4000) {
   const div = document.createElement("div");
   div.className = "notification-toast";
@@ -240,7 +241,7 @@ function showAlertNotification(title, message, duration = 4000) {
   setTimeout(() => div.remove(), duration);
 }
 
-// ============ FILE DOWNLOAD UTILITIES ============
+// ============ OUTILS DE TÉLÉCHARGEMENT ============
 function downloadJSON(data, filename) {
   const blob = new Blob([JSON.stringify(data, null, 2)], {
     type: "application/json"
@@ -257,7 +258,7 @@ function downloadJSON(data, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-// ============ DATE UTILITIES ============
+// ============ OUTILS DE DATE ============
 function getTodayDate() {
   return new Date().toISOString().slice(0, 10);
 }
@@ -269,7 +270,7 @@ function formatDate(date) {
   return date.toLocaleDateString();
 }
 
-// ============ FILTER UTILITIES ============
+// ============ OUTILS DE FILTRAGE ============
 function filtrerVerbes(type, containerSelector = "#tbodyVerbes") {
   const rows = document.querySelectorAll(containerSelector + " tr");
 

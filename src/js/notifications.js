@@ -2,7 +2,7 @@
  * notifications.js - Gestion des notifications du navigateur
  */
 
-// ============ NOTIFICATION CHECK ============
+// ============ VÉRIFICATION DES NOTIFICATIONS ============
 function verifierRevisions() {
   if (!notificationsEnabled()) return;
 
@@ -28,7 +28,7 @@ function verbesEnAttenteDeRevision() {
   });
 }
 
-// ============ SEND NOTIFICATION ============
+// ============ ENVOI DE NOTIFICATION ============
 function envoyerNotification(nb) {
   if (typeof Notification === "undefined" || Notification.permission !== "granted") return;
 
@@ -39,7 +39,7 @@ function envoyerNotification(nb) {
   });
 }
 
-// ============ REQUEST PERMISSION ============
+// ============ DEMANDE D'AUTORISATION ============
 function activerNotifications() {
   if (typeof Notification === "undefined") {
     alert("Les notifications ne sont pas supportées par ce navigateur.");
@@ -68,7 +68,7 @@ function desactiverNotifications() {
   majEtatNotifications();
 }
 
-// ============ UI UPDATE ============
+// ============ MISE À JOUR DE L'INTERFACE ============
 function majBoutonsNotifications() {
   const btnActiver = document.getElementById("btnActiverNotif");
   const btnDesactiver = document.getElementById("btnDesactiverNotif");
@@ -85,14 +85,14 @@ function majEtatNotifications() {
   }
 }
 
-// ============ INITIALIZATION ============
+// ============ INITIALISATION ============
 function initNotifications() {
   majBoutonsNotifications();
   majEtatNotifications();
 
-  // Check notifications every hour
+  // Vérifier les notifications toutes les heures
   setInterval(verifierRevisions, 60 * 60 * 1000);
 
-  // Initial check
+  // Vérification initiale
   verifierRevisions();
 }

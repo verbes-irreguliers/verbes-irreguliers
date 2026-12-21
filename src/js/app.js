@@ -1,20 +1,20 @@
 /**
- * app.js - Initialisation et routage principal de l'application
+ * app.js - Initialisation et gestion de l'application
  */
 
-// ============ BACK BUTTON / GESTURE HANDLING ============
+// ============ GESTION DU RETOUR / DES GESTES ============
 let isOnMainMenu = true;
 
 function setupBackButtonHandling() {
-  // Push initial state for the main menu
+  // Ajouter l'état initial pour le menu principal
   history.pushState({ screen: "menu" }, "", window.location.href);
   
-  // Handle back button/gesture
+  // Gérer le bouton de retour et les gestes
   window.addEventListener("popstate", function (event) {
-    // If not on main menu, go back to main menu instead of navigating away
+    // Si l'utilisateur n'est pas sur le menu principal, revenir au menu principal au lieu de quitter
     if (!isOnMainMenu) {
       goToGermanMenu();
-      // Push state to prevent going back to previous page
+      // Ajouter un état pour empêcher le retour à la page précédente
       history.pushState({ screen: "menu" }, "", window.location.href);
     }
   });
@@ -25,36 +25,32 @@ function updateMenuState() {
   isOnMainMenu = menuElement && !menuElement.classList.contains("hidden");
   
   if (!isOnMainMenu) {
-    // Push state to intercept back gesture
+    // Ajouter un état pour intercepter le geste de retour
     history.pushState({ screen: "panel" }, "", window.location.href);
   }
 }
 
-// ============ PAGE INITIALIZATION ============
+// ============ INITIALISATION DE LA PAGE ============
 function initializeApp() {
-  // Initialize audio elements
   audioElements.youpi = document.getElementById("youpiAudio");
   audioElements.eOh = document.getElementById("eOhAudio");
   audioElements.notif = document.getElementById("notifSound");
   audioElements.themeSwitch = document.getElementById("themeSwitchSound");
   audioElements.quack = document.getElementById("quackSound");
 
-  // Initialize features
   initTheme();
   initNotifications();
   initKeyboardNavigation();
   initAutocompletKeyboard();
   setupBackButtonHandling();
 
-  // Setup event listeners
   setupEventListeners();
 
-  // Update UI
+  // Mettre à jour l'interface
   updateStreak();
   majBoutonsNotifications();
   majEtatNotifications();
 
-  // Update streak display
   const streakMenu = document.getElementById("streakMenu");
   if (streakMenu) {
     streakMenu.textContent = streak.count;
@@ -63,7 +59,7 @@ function initializeApp() {
 
 // ============ EVENT LISTENERS ============
 function setupEventListeners() {
-  // Import stats listener
+  // Listeners d'importation des statistiques
   const importFile = document.getElementById("importFile");
   if (importFile) {
     importFile.addEventListener("change", function () {
@@ -88,14 +84,14 @@ function setupEventListeners() {
     });
   });
 
-  // Import custom list listener
+  // Listeners d'importation des listes personnalisées
   const importListeInput = document.getElementById("importListeInput");
   if (importListeInput) {
     importListeInput.addEventListener("change", importerListe);
   }
 }
 
-// ============ MAIN MENU NAVIGATION ============
+// ============ NAVIGATION DU MENU PRINCIPAL ============
 function startQuizMode() {
   if (typeof startQuiz === "function") {
     startQuiz("random");
@@ -131,7 +127,7 @@ function closeCustomLists() {
   updateMenuState();
 }
 
-// ============ SETTINGS PANEL ============
+// ============ PANNEAU DES PARAMÈTRES ============
 function openSettings() {
   hide("menu");
   show("settingsPanel");
@@ -156,9 +152,8 @@ function closeHelp() {
   updateMenuState();
 }
 
-// ============ HOME NAVIGATION ============
+// ============ NAVIGATION D'ACCUEIL ============
 function goToGermanMenu() {
-  // Hide all panels
   hide("settingsPanel");
   hide("pomodoroPanel");
   hide("quiz");
@@ -174,18 +169,16 @@ function goToGermanMenu() {
   hide("maitrisePanel");
   hide("defiVitessePanel");
   
-  // Show main menu
   show("menu");
   
-  // Reset streak display
+  // Réinitialiser l'affichage du streak
   const streakMenu = document.getElementById("streakMenu");
   if (streakMenu) {
     streakMenu.textContent = streak.count;
   }
   
-  // Update menu state
   updateMenuState();
 }
 
-// ============ DOCUMENT READY ============
+// ============ CHARGEMENT DU DOCUMENT ============
 document.addEventListener("DOMContentLoaded", initializeApp);

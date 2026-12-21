@@ -10,10 +10,10 @@
 
 <body>
 
-  <!-- HEADER -->
+  <!-- ============ BOUTON D'ACCUEIL ============ -->
   <button onclick="goToGermanMenu()" class="home-button">🏠</button>
 
-  <!-- MENU PRINCIPAL -->
+  <!-- ============ MENU PRINCIPAL ============ -->
   <div id="menu" class="card">
     <h1>📘 Verbes irréguliers allemands</h1>
 
@@ -34,21 +34,21 @@
     </div>
   </div>
 
-  <!-- AUDIO ELEMENTS -->
+  <!-- ============ ÉLÉMENTS AUDIO ============ -->
   <audio id="youpiAudio" src="youpi.mp3"></audio>
   <audio id="eOhAudio" src="e_oh.mp3"></audio>
   <audio id="notifSound" src="notification.mp3"></audio>
   <audio id="themeSwitchSound" src="switch.mp3"></audio>
   <audio id="quackSound" src="Quack.ogg"></audio>
 
-  <!-- POMODORO PANEL -->
+  <!-- ============ PANNEAU POMODORO ============ -->
   <div id="pomodoroPanel" class="card hidden"></div>
 
-  <!-- SETTINGS PANEL -->
+  <!-- ============ PANNEAU DES PARAMÈTRES ============ -->
   <div id="settingsPanel" class="card hidden">
     <h1>⚙️ Paramètres</h1>
 
-    <!-- THEME SELECTOR -->
+    <!-- ============ SÉLECTEUR DE THÈME ============ -->
     <div class="settings-group">
       <label class="settings-label">
         🎨 Sélectionner un thème :
@@ -75,7 +75,7 @@
       </div>
     </div>
 
-    <!-- DATA MANAGEMENT -->
+    <!-- ============ GESTION DES DONNÉES ============ -->
     <div class="settings-section">
       <label class="settings-label">
         📊 Gestion des données :
@@ -102,13 +102,13 @@
       Code source
     </a>
 
-    <!-- BACK BUTTON -->
+    <!-- ============ BOUTON RETOUR ============ -->
     <button onclick="closeSettings()">
       ⬅ Retour
     </button>
   </div>
 
-  <!-- HELP PANEL -->
+  <!-- ============ PANNEAU D'AIDE ============ -->
   <div id="helpPanel" class="card hidden">
     <h1>❓ Manuel d'aide</h1>
 
@@ -169,7 +169,7 @@
     </button>
   </div>
 
-  <!-- QUIZ PANEL -->
+  <!-- ============ PANNEAU DU QUIZ ============ -->
   <div id="quiz" class="card hidden">
     <h1>📝 Quiz</h1>
 
@@ -210,7 +210,7 @@
     <button onclick="nextQuestion()" id="nextBtn" class="hidden">➡️ Verbe suivant</button>
   </div>
 
-  <!-- CUSTOM LISTS PANEL -->
+  <!-- ============ PANNEAU DES LISTES PERSONNALISÉES ============ -->
   <div id="verbesPerso" class="card hidden">
     <h2>📂 Mes listes de verbes</h2>
 
@@ -274,7 +274,7 @@
     </div>
   </div>
 
-  <!-- STATISTICS PANEL -->
+  <!-- ============ PANNEAU DES STATISTIQUES ============ -->
   <div id="statsPanel" class="card hidden">
     <h2>📊 Statistiques</h2>
 
@@ -296,7 +296,7 @@
 
     <div id="listeCompleteVerbes" class="hidden"></div>
 
-    <!-- MODAL POPUP POUR LES CONJUGAISONS -->
+    <!-- ============ FENÊTRE MODALE DES CONJUGAISONS ============ -->
     <div id="modalConjugaisons" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="conjugation-modal__content">
         <div id="modalContent"></div>
@@ -316,47 +316,47 @@
     <button onclick="closeStats()">⬅ Retour</button>
   </div>
 
-  <!-- MINI-JEUX PANEL -->
+  <!-- ============ PANNEAU DES MINI-JEUX ============ -->
   <div id="miniJeuxPanel" class="card hidden">
     <div id="miniJeuxContent"></div>
   </div>
 
-  <!-- PENDU PANEL -->
+  <!-- ============ PANNEAU DU PENDU ============ -->
   <div id="penduPanel" class="card hidden">
     <div id="penduContent"></div>
   </div>
 
-  <!-- MÉMOIRE PANEL -->
+  <!-- ============ PANNEAU DE MÉMOIRE ============ -->
   <div id="memoirePanel" class="card hidden">
     <div id="memoireContent"></div>
   </div>
 
-  <!-- VRAI/FAUX PANEL -->
+  <!-- ============ PANNEAU VRAI / FAUX ============ -->
   <div id="vraiFauxPanel" class="card hidden">
     <div id="vraiFauxContent"></div>
   </div>
 
-  <!-- TRADUCTION PANEL -->
+  <!-- ============ PANNEAU DE TRADUCTION ============ -->
   <div id="traductionPanel" class="card hidden">
     <div id="traductionContent"></div>
   </div>
 
-  <!-- RELIER PANEL -->
+  <!-- ============ PANNEAU D'ASSOCIATION ============ -->
   <div id="relierPanel" class="card hidden">
     <div id="relierContent"></div>
   </div>
 
-  <!-- MAÎTRISE PANEL -->
+  <!-- ============ PANNEAU DE MAÎTRISE ============ -->
   <div id="maitrisePanel" class="card hidden">
     <div id="maitriseContent"></div>
   </div>
 
-  <!-- DÉFI VITESSE PANEL -->
+  <!-- ============ PANNEAU DU DÉFI DE VITESSE ============ -->
   <div id="defiVitessePanel" class="card hidden">
     <div id="defiVitesseContent"></div>
   </div>
 
-  <!-- SCRIPTS -->
+  <!-- ============ SCRIPTS ============ -->
   <script src="js/data.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/utils.js"></script>

@@ -72,7 +72,7 @@ const SUCCES = [
   }
 ];
 
-// ============ ACHIEVEMENTS CHECK ============
+// ============ VÉRIFICATION DES SUCCÈS ============
 function verifierSucces() {
   let nouveau = false;
 
@@ -97,8 +97,7 @@ function afficherSucces(succes) {
   );
 }
 
-// ============ STATISTICS DISPLAY ============
-// ============ STATS DISPLAY ============
+// ============ AFFICHAGE DES STATISTIQUES ============
 function afficherStats() {
   hide("menu");
   hide("quiz");
@@ -160,7 +159,7 @@ function afficherStats() {
   if (statsContent) statsContent.innerHTML = html;
 }
 
-// ============ ALL VERBS DISPLAY ============
+// ============ AFFICHAGE DE TOUS LES VERBES ============
 function afficherTousLesVerbes() {
   const container = document.getElementById("listeCompleteVerbes");
   if (!container) return;
@@ -243,7 +242,7 @@ function fermerListeComplete() {
   hide("listeCompleteVerbes");
 }
 
-// ============ DISPLAY CONJUGAISONS ============
+// ============ AFFICHAGE DES CONJUGAISONS ============
 function afficherConjugaisonsVerbe(inf) {
   const verbe = getAllVerbes().find(v => v.inf === inf);
   if (!verbe) return;
@@ -295,7 +294,7 @@ function fermerConjugaisons() {
   }
 }
 
-// Close modal when clicking outside of it
+// Fermer la fenêtre modale lors d'un clic à l'extérieur
 document.addEventListener("DOMContentLoaded", function() {
   const modal = document.getElementById("modalConjugaisons");
   if (modal) {
@@ -307,7 +306,7 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 });
 
-// ============ PROBLEMATIC VERBS ============
+// ============ VERBES PROBLÉMATIQUES ============
 function reviserVerbesProblemes() {
   let problematiques = [];
 
@@ -334,7 +333,7 @@ function reviserVerbesProblemes() {
 
   verbesActifs = problematiques;
   mode = "targeted";
-  updateStatsMode = false; // Don't update stats for targeted revision
+  updateStatsMode = false; // Ne pas mettre à jour les statistiques pour la révision ciblée
 
   hide("statsPanel");
   show("quiz");
@@ -343,14 +342,14 @@ function reviserVerbesProblemes() {
   nextQuestion();
 }
 
-// ============ STATS PANEL CONTROL ============
+// ============ CONTRÔLE DU PANNEAU DE STATISTIQUES ============
 function fermerStats() {
   hide("statsPanel");
   show("menu");
   updateMenuState();
 }
 
-// ============ DATA EXPORT/IMPORT ============
+// ============ EXPORTATION / IMPORTATION DES DONNÉES ============
 function exporterDonnees() {
   const data = exportStats();
   downloadJSON(data, "verbes_allemands_stats.json");

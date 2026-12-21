@@ -1,8 +1,10 @@
 /**
- * data.js - Base de données des verbes allemands irréguliers
- * Contient tous les verbes utilisés dans l'application
+ * data.js - Base de données des verbes allemands irréguliers utilisés dans l'application + config
  */
 
+
+// =========== LISTE DES VERBES IRRÉGULIERS =============
+// Tout est à la troisième personne du singulier (il)
 const VERBES = [
   { "inf": "an/bieten", "pres": "er bietet an", "pret": "er bot an", "parf": "er hat angeboten", "sens": "offrir" },
   { "inf": "an/fangen", "pres": "er fängt an", "pret": "er fing an", "parf": "er hat angefangen", "sens": "commencer" },
@@ -176,7 +178,7 @@ const VERBES = [
   { "inf": "zusammen/kommen", "pres": "er kommt zusammen", "pret": "er kam zusammen", "parf": "er ist zusammengekommen", "sens": "se réunir" }
 ];
 
-// Constantes de configuration
+// =========== CONSTANTES DE CONFIGURATION =============
 const CONFIG = {
   GROUP_SIZE: 10,
   TAILLE_PALIER: 5,

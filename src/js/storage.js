@@ -2,13 +2,13 @@
  * storage.js - Gestion du stockage local (localStorage)
  */
 
-// ============ INITIALIZATION ============
+// ============ INITIALISATION ============
 let stats = JSON.parse(localStorage.getItem("stats")) || {};
 let streak = JSON.parse(localStorage.getItem("streak")) || { count: 0, lastDate: null };
 let listesPerso = JSON.parse(localStorage.getItem("listesPerso")) || {};
 let succesState = JSON.parse(localStorage.getItem("succes")) || { debloques: [], perfectStreak: 0 };
 
-// ============ CART STATS INITIALIZATION ============
+// ============ INITIALISATION DES STATISTIQUES DU PANIER ============
 const DEFAULT_CARD_STATS = {
   repetitions: 0,
   interval: 0,
@@ -30,7 +30,7 @@ Object.values(listesPerso).forEach(liste => {
 });
 saveStats();
 
-// ============ SAVE FUNCTIONS ============
+// ============ FONCTIONS DE SAUVEGARDE ============
 function saveStats() {
   localStorage.setItem("stats", JSON.stringify(stats));
 }
@@ -47,7 +47,7 @@ function saveSucces() {
   localStorage.setItem("succes", JSON.stringify(succesState));
 }
 
-// ============ NOTIFICATIONS MANAGEMENT ============
+// ============ GESTION DES NOTIFICATIONS ============
 function notificationsEnabled() {
   return localStorage.getItem("notificationsActivees") === "true";
 }
@@ -64,11 +64,11 @@ function setLastNotificationDate(date) {
   localStorage.setItem("derniereNotification", date);
 }
 
-// ============ VERIFICATION STATE ============
+// ============ ÉTAT DE VÉRIFICATION ============
 let listePersoActive = null;
 let verbesActifs = [...VERBES];
 
-// ============ SM2 ALGORITHM ============
+// ============ ALGORITHME SM2 ============
 function updateSM2(card, quality) {
   if (quality < 3) {
     card.repetitions = 0;
@@ -97,7 +97,7 @@ function updateSM2(card, quality) {
   card.nextReview = Date.now() + card.interval * 24 * 60 * 60 * 1000;
 }
 
-// ============ STREAK MANAGEMENT ============
+// ============ GESTION DE LA SÉRIE ============
 function updateStreak() {
   const today = new Date().toISOString().slice(0, 10);
 
@@ -121,7 +121,7 @@ function updateStreak() {
   saveStreak();
 }
 
-// ============ EXPORT/IMPORT ============
+// ============ EXPORTATION / IMPORTATION ============
 function exportStats() {
   const data = {
     stats: stats,
@@ -152,14 +152,14 @@ function importStats(data) {
     setLastNotificationDate(data.derniereNotification);
   }
 
-  // Initialize missing stats
+  // Initialiser les statistiques manquantes
   VERBES.forEach(v => initCardStats(v.inf));
   Object.values(listesPerso).forEach(liste => {
     liste.forEach(v => initCardStats(v.inf));
   });
 }
 
-// ============ GET ALL VERBS ============
+// ============ OBTENIR TOUS LES VERBES ============
 function getAllVerbes() {
   const all = new Map(VERBES.map(verbe => [verbe.inf, verbe]));
 
@@ -172,7 +172,7 @@ function getAllVerbes() {
   return [...all.values()];
 }
 
-// ============ GET DICTIONARY ============
+// ============ OBTENIR LE DICTIONNAIRE ============
 function getDictionnaireVerbes() {
   const dict = {};
 

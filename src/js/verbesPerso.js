@@ -2,7 +2,7 @@
  * verbesPerso.js - Gestion des listes de verbes personnalisées
  */
 
-// ============ LIST MANAGEMENT ============
+// ============ GESTION DES LISTES ============
 function creerListe() {
   const nomListe = document.getElementById("nomListe");
   if (!nomListe) return;
@@ -58,7 +58,7 @@ function afficherListes() {
   });
 }
 
-// ============ LIST OPENING ============
+// ============ OUVERTURE DES LISTES ============
 function ouvrirListe(nom) {
   listePersoActive = nom;
   const gestionListe = document.getElementById("gestionListe");
@@ -78,7 +78,7 @@ function ouvrirVerbesPerso() {
   afficherListes();
 }
 
-// ============ VERB LIST DISPLAY ============
+// ============ AFFICHAGE DES LISTES DE VERBES ============
 function afficherVerbesListe() {
   const div = document.getElementById("listeVerbesPerso");
   if (!div || !listePersoActive) return;
@@ -112,7 +112,7 @@ function supprimerVerbeListe(index) {
   afficherVerbesListe();
 }
 
-// ============ VERB ADDING ============
+// ============ AJOUT DE VERBES ============
 function autoCompleterVerbe() {
   const p_inf = document.getElementById("p_inf");
   const p_pres = document.getElementById("p_pres");
@@ -191,7 +191,7 @@ function ajouterVerbePerso() {
   afficherVerbesListe();
 }
 
-// ============ LIST REVISION ============
+// ============ RÉVISION DES LISTES ============
 function reviserListePerso() {
   const liste = listesPerso[listePersoActive];
   if (!liste || !liste.length) {
@@ -202,7 +202,7 @@ function reviserListePerso() {
   verbesActifs = [...liste];
   
   mode = "targeted";
-  updateStatsMode = false; // Don't update stats for custom lists
+  updateStatsMode = false; // Ne pas mettre à jour les statistiques pour les listes personnalisées
 
   hide("verbesPerso");
   show("quiz");
@@ -211,7 +211,7 @@ function reviserListePerso() {
   nextQuestion();
 }
 
-// ============ LIST IMPORT/EXPORT ============
+// ============ IMPORTATION / EXPORTATION DES LISTES ============
 function exporterListe() {
   if (!listePersoActive) return;
 
@@ -238,7 +238,7 @@ function importerListe(event) {
 
       let nom = data.nom;
 
-      // Avoid overwriting
+      // Éviter l'écrasement
       if (listesPerso[nom]) {
         let i = 2;
         while (listesPerso[`${nom} (${i})`]) i++;
@@ -247,7 +247,7 @@ function importerListe(event) {
 
       listesPerso[nom] = data.verbes;
 
-      // Initialize missing stats
+      // Initialiser les statistiques manquantes
       data.verbes.forEach(v => {
         if (!stats[v.inf]) {
           initCardStats(v.inf);
@@ -260,7 +260,7 @@ function importerListe(event) {
       afficherListes();
       alert(`Liste "${nom}" importée avec succès`);
 
-      event.target.value = ""; // Reset input
+      event.target.value = ""; // Réinitialiser le champ
     } catch (err) {
       alert("❌ Fichier invalide");
       console.error(err);
@@ -270,7 +270,7 @@ function importerListe(event) {
   reader.readAsText(file);
 }
 
-// ============ AUTOCOMPLETE ============
+// ============ AUTOCOMPLÉTION ============
 let indexSuggestion = -1;
 let suggestionsActuelles = [];
 
@@ -339,7 +339,7 @@ function fermerSuggestionsAvecDelai() {
   }, 150);
 }
 
-// ============ KEYBOARD NAVIGATION ============
+// ============ NAVIGATION AU CLAVIER ============
 function initAutocompletKeyboard() {
   const p_inf = document.getElementById("p_inf");
   if (!p_inf) return;

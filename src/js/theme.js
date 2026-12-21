@@ -4,24 +4,24 @@
 
 const AVAILABLE_THEMES = ["light", "dark", "dracula", "nord", "colorful", "highcontrast", "everforestdark", "everforestlight"];
 
-// ============ CHANGE THEME ============
+// ============ CHANGER DE THÈME ============
 function changeTheme(theme) {
-  // Remove all theme classes
+  // Retirer toutes les classes de thème
   AVAILABLE_THEMES.forEach(t => document.body.classList.remove(t));
   
-  // Apply new theme
+  // Appliquer le nouveau thème
   if (theme !== "light") {
     document.body.classList.add(theme);
   }
   
-  // Store preference
+  // Enregistrer la préférence
   localStorage.setItem("selectedTheme", theme);
   playSound("themeSwitch");
 }
 
-// ============ THEME INITIALIZATION ============
+// ============ INITIALISATION DU THÈME ============
 function initTheme() {
-  // Load saved theme
+  // Charger le thème enregistré
   const savedTheme = localStorage.getItem("selectedTheme") || "light";
   changeTheme(savedTheme);
 }
