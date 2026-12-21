@@ -5,12 +5,12 @@
 ```
 /
 ├── src/                       # Sources lisibles à modifier
-│   ├── index.html
-│   ├── allemand.html
-│   ├── anglais.html
-│   ├── css/
+│   ├── index.html             # La page d'acceuil où on peut choisir la langue
+│   ├── allemand.html          
+│   ├── anglais.html           # Version avec verbes anglais à créer, pour l'instant affiche juste "en travaux - version anglais à venir"
+│   ├── css/                   # Généré par SCSS, pour éditer les styles aller dans dossier scss
 │   ├── js/
-│   ├── scss/
+│   ├── scss/                  # Style
 │   └── *.mp3, *.ogg
 ├── scripts/build.mjs          # Build/minification
 ├── index.html                 # Page générée, prête à publier
@@ -19,7 +19,18 @@
 └── package.json
 ```
 
-`npm ci` installe les outils ; `npm run build` compile le SCSS, regroupe/minifie le JavaScript, intègre JS et CSS dans les pages à la racine, puis copie les fichiers audio.
+## Générer le site :
+
+```sh
+npm ci
+npm run build
+```
+
+Le build génère `index.html`, `allemand.html` et `anglais.html` à la racine. Le CSS et le JavaScript sont compilés, minifiés et intégrés dans les pages. Les sources modifiables restent dans `src/`.
+
+Ouvrez ensuite `index.html` dans un navigateur. Les fichiers audio sont copiés à la racine lors du build ; aucune dépendance JavaScript ou CSS externe n'est requise.
+
+`ARCHITECTURE.md` contient une documentation de l'architecture du site pour le développement.
 
 ## 🔧 Modules JavaScript
 
