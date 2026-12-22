@@ -1,14 +1,14 @@
-# Architecture du projet - Verbes irréguliers
+# Architecture et documentation du projet - Verbes irréguliers
 
 ## 📁 Structure des fichiers
 
 ```
 /
-├── src/                       # Sources lisibles à modifier
+├── src/                       # Sources à modifier
 │   ├── index.html             # La page d'acceuil où on peut choisir la langue
 │   ├── allemand.html          
 │   ├── anglais.html           # Version avec verbes anglais à créer, pour l'instant affiche juste "en travaux - version anglais à venir"
-│   ├── css/                   # Généré par SCSS, pour éditer les styles aller dans dossier scss
+│   ├── css/                   # Généré par SCSS, pour éditer les styles allez dans 📁scss
 │   ├── js/
 │   ├── scss/                  # Style
 │   └── *.mp3, *.ogg
@@ -30,7 +30,7 @@ Le build génère `index.html`, `allemand.html` et `anglais.html` à la racine. 
 
 Ouvrez ensuite `index.html` dans un navigateur. Les fichiers audio sont copiés à la racine lors du build ; aucune dépendance JavaScript ou CSS externe n'est requise.
 
-`ARCHITECTURE.md` contient une documentation de l'architecture du site pour le développement.
+`DOCUMENTATION.md` contient une documentation de l'architecture du site pour le développement.
 
 ## 🔧 Modules JavaScript
 
@@ -42,7 +42,9 @@ Ouvrez ensuite `index.html` dans un navigateur. Les fichiers audio sont copiés 
 
 ### data.js
 - **Contenu** : Liste complète des verbes allemands (avec corrections) et quelques constantes de configurations
-- **Export** : `VERBES[]`, `CONFIG`
+- **Export** : 
+  - `VERBES[]` : "inf", "pres", "pret", "parf" et "sens"
+  - `CONFIG`
 
 ### storage.js
 - Gestion du `localStorage`
@@ -57,7 +59,7 @@ Ouvrez ensuite `index.html` dans un navigateur. Les fichiers audio sont copiés 
 ### utils.js
 - Normalization (accents, casse) et distance de Levenshtein pour tolérer les fautes de frappe
 - Comparaison de réponses
-- Gestion de groupe (unlock system)
+- Gestion des groupe de verbes
 - Utilitaires DOM
 - **Fonctions clés** :
   - `normaliserAvancee()`,
@@ -118,29 +120,45 @@ Ouvrez ensuite `index.html` dans un navigateur. Les fichiers audio sont copiés 
 
 ## 🎮 Fonctionnalités
 
-### 1. Système de progression par groupes
+### Système de progression par groupes
 - Les verbes sont organisés par groupes de 10
 - Déverrouillage progressif (maîtrise requise)
 - Visualisation de notre progression dans Statistiques
 
-### 2. Algorithme SM2 (Spaced Repetition)
+### Algorithme SM2 (Répétitions espacées)
 - Calcul intelligent du prochain rappel
 - Facteur de facilité dynamique
 - Intervalle optimisé
 
-### 3. Système d'achievements
+### Système d'achievements
 - 11 succès débloquables
 - Détection automatique des conditions
 - Notification lors du déverrouillage
 
-### 4. Listes personnalisées
+### Listes personnalisées
 - Créer des listes thématiques
 - Importer/exporter au format JSON
 - Autocomplétîon avec dictionnaire complet
 
-### 5. Export/Import de progrès
+### Export/Import de progrès
 - Export en JSON
-- Restauration complète du progression
+- Restauration complète de la progression
+
+### Pomodoro
+- Timer avec temps de travail et de pause
+- Continue de fonctionner lorsqu'on sort de la partie pomodoro du site
+
+### Partie statistique
+- Visualisation des erreurs et maîtrises, des groupes de verbes débloqués
+- Affichage de la liste des verbes avec quand on clique sur un verbe la conjugaison
+
+### Mini jeux
+- Petit jeux et exercices pour réviser de façon amusante
+- Déblocage progressif : Nouveau groupe de verbes débloqué = Nouveau mini jeu débloqué
+
+### Notifications
+- Si l'utilisateur n'a pas révisé aujourd'hui, affiche une notification
+⚠️ Pour l'instant pas très utile : le site doit être chargé pour afficher la notification
 
 ## 📊 Structure des données
 
@@ -171,13 +189,6 @@ streak = {
 - [ ] Support de l'anglais
 - [x] Mode sombre
 - [ ] Web app (PWA)
+  - [ ] Notifications fonctionnelles sans chargement du site
 - [ ] Synchronisation cloud
-- [ ] Graphiques de progression
-
-## 📝 Informations supplémentaires
-
-- Tous les fichiers utilisent `const` et `let` (ES6+)
-- Code organisé par en plusieurs fichiers pour chaque responsabilité
-- Pas de dépendances externes obligatoires
-- localStorage pour le stockage local des données et des progrès
-- Normalisation avancée (accents et casse, détection faute de frappe avec score de similarité)
+- [-] Graphiques de progression
