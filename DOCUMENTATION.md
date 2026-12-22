@@ -190,4 +190,4 @@ streak = {
 - [x] Mode sombre
 - [ ] Web app (PWA)
 - [ ] Synchronisation cloud
-- [] Graphiques de progression
+- [ ] Graphiques de progression
