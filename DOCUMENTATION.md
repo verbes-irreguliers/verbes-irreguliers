@@ -189,6 +189,5 @@ streak = {
 - [ ] Support de l'anglais
 - [x] Mode sombre
 - [ ] Web app (PWA)
-  - [ ] Notifications fonctionnelles sans chargement du site
 - [ ] Synchronisation cloud
-- [-] Graphiques de progression
+- [] Graphiques de progression
