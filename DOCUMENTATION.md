@@ -158,6 +158,7 @@ Ouvrez ensuite `index.html` dans un navigateur. Les fichiers audio sont copiés 
 
 ### Notifications
 - Si l'utilisateur n'a pas révisé aujourd'hui, affiche une notification
+
 ⚠️ Pour l'instant pas très utile : le site doit être chargé pour afficher la notification
 
 ## 📊 Structure des données
